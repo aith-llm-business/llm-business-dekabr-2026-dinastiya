@@ -64,6 +64,13 @@ class TestContextBuilder(unittest.TestCase):
         self.assertIn("В архиве не найдены подходящие тематические материалы", context)
         self.assertNotIn("ИСТОЧНИК: topic_", context)
 
+    def test_ambiguous_query_includes_multiple_topics(self):
+        query = "British travel London coastal walks"
+
+        context = build_context(query)
+
+        self.assertIn("topic_02_london_transport.md", context)
+        self.assertIn("topic_04_coastal_walks.md", context)
 
 if __name__ == "__main__":
     unittest.main()
