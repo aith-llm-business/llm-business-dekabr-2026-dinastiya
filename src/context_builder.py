@@ -5,9 +5,16 @@ from pathlib import Path
 from collections import Counter
 
 
-# Путь к папке с материалами
+# Пути к папкам проекта
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 KNOWLEDGE_BASE = PROJECT_DIR / "knowledge_base"
+
+# Обязательные документы: добавляются в каждый собранный контекст
+PROFILE_FILE = "blogger_profile.md"
+RULES_FILE = "content_rules.md"
+
+# Порог релевантности тематических документов
+MIN_SCORE = 2.0
 
 
 def tokenize(text):
@@ -19,7 +26,7 @@ def load_documents():
     """Загружает все Markdown-файлы из базы знаний."""
     documents = []
 
-    for file_path in KNOWLEDGE_BASE.glob("*.md"):
+    for file_path in sorted(KNOWLEDGE_BASE.glob("*.md")):
         text = file_path.read_text(encoding="utf-8")
 
         documents.append({
@@ -42,6 +49,9 @@ def bm25_score(query_tokens, document, documents, k1=1.5, b=0.75):
     average_length = sum(
         len(doc["tokens"]) for doc in documents
     ) / len(documents)
+
+    if average_length == 0:
+        return 0.0
 
     frequencies = Counter(doc_tokens)
     score = 0.0
@@ -73,15 +83,20 @@ def bm25_score(query_tokens, document, documents, k1=1.5, b=0.75):
 
 
 def search_context(query, top_k=3):
-    """Находит наиболее подходящие документы."""
-    documents = load_documents()
-
-    if not documents:
-        return []
-
+    """Ищет подходящие материалы в архиве тем."""
     query_tokens = tokenize(query)
 
     if not query_tokens:
+        return []
+
+    # Ищем только среди тематических документов,
+    # не включая профиль и общие правила.
+    documents = [
+        document for document in load_documents()
+        if document["name"].startswith("topic_")
+    ]
+
+    if not documents:
         return []
 
     results = []
@@ -89,42 +104,97 @@ def search_context(query, top_k=3):
     for document in documents:
         score = bm25_score(query_tokens, document, documents)
 
-        results.append({
-            "name": document["name"],
-            "score": score,
-            "text": document["text"]
-        })
+        if score >= MIN_SCORE:
+            results.append({
+                "name": document["name"],
+                "score": score,
+                "text": document["text"]
+            })
 
     results.sort(key=lambda item: item["score"], reverse=True)
 
-    return [
-        result for result in results[:top_k]
-        if result["score"] >= 2.0
+    return results[:top_k]
+
+
+def load_required_document(filename):
+    """Загружает обязательный документ по его имени."""
+    file_path = KNOWLEDGE_BASE / filename
+
+    if not file_path.exists():
+        raise FileNotFoundError(
+            f"Обязательный документ не найден: {filename}"
+        )
+
+    return file_path.read_text(encoding="utf-8")
+
+
+def build_context(query, top_k=3):
+    """
+    Собирает единый контекст для дальнейшей передачи LLM.
+
+    В контекст всегда входят профиль блогера и правила контента.
+    Тематические материалы добавляются по результатам поиска BM25.
+    """
+    if not tokenize(query):
+        return ""
+
+    profile = load_required_document(PROFILE_FILE)
+    rules = load_required_document(RULES_FILE)
+    topic_results = search_context(query, top_k)
+
+    context_parts = [
+        "КОНТЕКСТ ДЛЯ ПОДГОТОВКИ СЦЕНАРИЯ",
+        "",
+        "ИСТОЧНИК: blogger_profile.md",
+        profile,
+        "",
+        "ИСТОЧНИК: content_rules.md",
+        rules
     ]
+
+    if topic_results:
+        context_parts.extend([
+            "",
+            "РЕЛЕВАНТНЫЕ МАТЕРИАЛЫ ИЗ АРХИВА"
+        ])
+
+        for result in topic_results:
+            context_parts.extend([
+                "",
+                f"ИСТОЧНИК: {result['name']}",
+                f"Оценка релевантности: {result['score']:.3f}",
+                result["text"]
+            ])
+    else:
+        context_parts.extend([
+            "",
+            "В архиве не найдены подходящие тематические материалы.",
+            "Не следует придумывать сведения об архивных публикациях."
+        ])
+
+    return "\n".join(context_parts)
 
 
 def main():
-    print("Поиск по базе знаний виртуального блогера")
-    print("Введите тему или вопрос. Для выхода напишите exit.")
+    print("Сборка контекста для виртуального блогера")
+    print("Введите запрос продюсера. Для выхода напишите exit.")
 
     while True:
-        query = input("\nВаш запрос: ").strip()
+        query = input("\nЗапрос: ").strip()
 
         if query.lower() in ("exit", "выход"):
             break
 
-        results = search_context(query)
-
-        if not results:
-            print("Подходящие материалы не найдены.")
+        if not tokenize(query):
+            print("Введите непустой запрос.")
             continue
 
-        print("\nНайденные материалы:")
+        context = build_context(query)
 
-        for result in results:
-            print(f"\nФайл: {result['name']}")
-            print(f"Оценка релевантности: {result['score']:.3f}")
-            print(result["text"])
+        print("\nСОБРАННЫЙ КОНТЕКСТ:")
+        print("-" * 50)
+        print(context)
+        print("-" * 50)
 
 
 if __name__ == "__main__":
