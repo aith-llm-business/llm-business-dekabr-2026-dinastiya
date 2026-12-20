@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 
@@ -36,51 +35,52 @@ TEST_CASES = [
 ]
 
 
+TOP_K = 3
+SHORT_CASES = [
+    {"query": "London", "expected": ["topic_02_london_transport.md"]},
+    {"query": "rain", "expected": ["topic_03_weather.md"]},
+    {"query": "seaside", "expected": ["topic_04_coastal_walks.md"]},
+]
+EMPTY_RESULT_CASES = [
+    {"query": "quantum physics", "expected": []},
+    {"query": "", "expected": []},
+]
+
+
+def is_success(expected, found):
+    """Все эталоны в первой тройке или строго пустая выдача."""
+    if not expected:
+        return not found
+    return set(expected).issubset(found[:TOP_K])
+
+
+def measure(cases):
+    passed = 0
+    for case in cases:
+        query, expected = case["query"], case["expected"]
+        found = [item["name"] for item in search_context(query, top_k=TOP_K)]
+        success = is_success(expected, found)
+        passed += int(success)
+        print(f"{'PASS' if success else 'FAIL'} | {query!r} | {expected} | {found}")
+    return passed
+
+
+def summary(label, passed, total):
+    print(f"{label}: {passed}/{total} ({passed / total:.1%})")
+
+
 def evaluate():
-    successful_cases = 0
+    print("Статус | Запрос | Эталон | Файлы в порядке выдачи")
+    baseline = measure(TEST_CASES)
+    short = measure(SHORT_CASES)
+    empty = measure(EMPTY_RESULT_CASES)
 
-    print("ОЦЕНКА КАЧЕСТВА ПОИСКА")
-    print("=" * 60)
-
-    for number, case in enumerate(TEST_CASES, start=1):
-        query = case["query"]
-        expected = case["expected"]
-
-        results = search_context(query, top_k=3)
-        found_names = [item["name"] for item in results]
-
-        # Для успешного прохождения все ожидаемые документы
-        # должны присутствовать среди первых трёх результатов.
-        missing = [
-            name for name in expected
-            if name not in found_names
-        ]
-
-        success = len(missing) == 0
-
-        if success:
-            successful_cases += 1
-            status = "OK"
-        else:
-            status = "MISS"
-
-        print(f"\nТест {number}: {status}")
-        print(f"Запрос: {query}")
-        print(f"Ожидаемые документы: {expected}")
-        print(f"Найденные документы: {found_names}")
-
-        for name in expected:
-            if name in found_names:
-                rank = found_names.index(name) + 1
-                print(f"  {name}: место {rank}")
-            else:
-                print(f"  {name}: НЕ НАЙДЕН")
-
-    hit_rate = successful_cases / len(TEST_CASES) * 100
-
-    print("\n" + "=" * 60)
-    print(f"Успешные тесты: {successful_cases}/{len(TEST_CASES)}")
-    print(f"Hit Rate@3: {hit_rate:.1f}%")
+    print(f"\nВсе эталоны в топ-{TOP_K}")
+    summary("Исходные", baseline, len(TEST_CASES))
+    summary("Короткие", short, len(SHORT_CASES))
+    summary("Все положительные", baseline + short, len(TEST_CASES) + len(SHORT_CASES))
+    print()
+    summary("Корректная пустая выдача", empty, len(EMPTY_RESULT_CASES))
 
 
 if __name__ == "__main__":
