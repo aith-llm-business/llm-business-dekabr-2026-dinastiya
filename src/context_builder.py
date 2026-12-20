@@ -1,4 +1,4 @@
-
+import argparse
 import math
 import re
 from pathlib import Path
@@ -16,17 +16,26 @@ RULES_FILE = "content_rules.md"
 # Порог релевантности тематических документов
 MIN_SCORE = 2.0
 
+# Функциональные слова, оформление карточек и общие для сериала слова.
+# В самом задании продюсера они сохраняются.
+STOP_WORDS = frozenset("""
+a an the this that my his her it i we you they me our at and or for from to of
+by in is are on with was were be has have who why how what where when do does
+s as can after before out up into about new inspector inspection case
+category description status demonstration data
+""".split())
+
 
 def tokenize(text):
     """Разбивает текст на отдельные слова."""
     return re.findall(r"[a-zA-Zа-яА-ЯёЁ]+", text.lower())
 
 
-def load_documents():
+def load_documents(folder=None):
     """Загружает все Markdown-файлы из базы знаний."""
     documents = []
 
-    for file_path in sorted(KNOWLEDGE_BASE.glob("*.md")):
+    for file_path in sorted((folder or KNOWLEDGE_BASE).glob("topic_*.md")):
         text = file_path.read_text(encoding="utf-8")
 
         documents.append({
@@ -82,37 +91,32 @@ def bm25_score(query_tokens, document, documents, k1=1.5, b=0.75):
     return score
 
 
-def search_context(query, top_k=3):
-    """Ищет подходящие материалы в архиве тем."""
-    query_tokens = tokenize(query)
-
-    if not query_tokens:
+def search_context(query, top_k=3, *, folder=None, baseline=False):
+    """Ранжирует архив. baseline воспроизводит исходные правила Артёма."""
+    tokens = tokenize(query)
+    if not baseline:
+        tokens = list(dict.fromkeys(t for t in tokens if t not in STOP_WORDS))
+    if not tokens or top_k <= 0:
         return []
 
-    # Ищем только среди тематических документов,
-    # не включая профиль и общие правила.
-    documents = [
-        document for document in load_documents()
-        if document["name"].startswith("topic_")
-    ]
-
-    if not documents:
-        return []
+    documents = load_documents(folder)
+    # Одно общее слово в длинном запросе не различает похожие карточки.
+    # Например, "hotel" подходит для обзора всех выпусков про отель,
+    # а "hotel parking fees" требует данных именно о парковке.
+    common = set()
+    if not baseline and len(tokens) > 1:
+        counts = Counter(t for doc in documents for t in set(doc["tokens"]))
+        common = {term for term in tokens if counts[term] > 1}
 
     results = []
-
-    for document in documents:
-        score = bm25_score(query_tokens, document, documents)
-
-        if score >= MIN_SCORE:
-            results.append({
-                "name": document["name"],
-                "score": score,
-                "text": document["text"]
-            })
-
+    for doc in documents:
+        matches = set(tokens).intersection(doc["tokens"])
+        if not matches or (len(matches) == 1 and matches <= common):
+            continue
+        score = bm25_score(tokens, doc, documents)
+        if score >= MIN_SCORE or (not baseline and len(tokens) == 1):
+            results.append({"name": doc["name"], "score": score, "text": doc["text"]})
     results.sort(key=lambda item: item["score"], reverse=True)
-
     return results[:top_k]
 
 
@@ -128,7 +132,7 @@ def load_required_document(filename):
     return file_path.read_text(encoding="utf-8")
 
 
-def build_context(query, top_k=3):
+def build_context(query, top_k=3, *, brief=None):
     """
     Собирает единый контекст для дальнейшей передачи LLM.
 
@@ -142,8 +146,17 @@ def build_context(query, top_k=3):
     rules = load_required_document(RULES_FILE)
     topic_results = search_context(query, top_k)
 
+    if brief is None:
+        mode = "Обычный выпуск. Без брендов, рекламы и призывов к покупке."
+    elif brief.strip():
+        mode = "Интеграция. Данные брифа для проверки продюсером.\n" + brief.strip()
+    else:
+        mode = "Интеграция. Бриф отсутствует. Запросить у продюсера товар и подтверждённые свойства."
     context_parts = [
         "КОНТЕКСТ ДЛЯ ПОДГОТОВКИ СЦЕНАРИЯ",
+        "ЗАДАНИЕ ПРОДЮСЕРА",
+        query.strip(),
+        mode,
         "",
         "ИСТОЧНИК: blogger_profile.md",
         profile,
@@ -155,7 +168,7 @@ def build_context(query, top_k=3):
     if topic_results:
         context_parts.extend([
             "",
-            "РЕЛЕВАНТНЫЕ МАТЕРИАЛЫ ИЗ АРХИВА"
+            "КАРТОЧКИ ИДЕЙ ДЛЯ СВЕРКИ ПОВТОРОВ (НЕ ПОДТВЕРЖДАЮТ ФАКТЫ О ТОВАРЕ)"
         ])
 
         for result in topic_results:
@@ -176,6 +189,9 @@ def build_context(query, top_k=3):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Материалы для сценария The Inspector")
+    parser.add_argument("--ad", action="store_true", help="Запросить бриф отдельно для каждого выпуска")
+    args = parser.parse_args()
     print("Сборка контекста для виртуального блогера")
     print("Введите запрос продюсера. Для выхода напишите exit.")
 
@@ -189,7 +205,8 @@ def main():
             print("Введите непустой запрос.")
             continue
 
-        context = build_context(query)
+        brief = input("Демонстрационный бриф: ") if args.ad else None
+        context = build_context(query, brief=brief)
 
         print("\nСОБРАННЫЙ КОНТЕКСТ:")
         print("-" * 50)
