@@ -92,7 +92,7 @@ def bm25_score(query_tokens, document, documents, k1=1.5, b=0.75):
 
 
 def search_context(query, top_k=3, *, folder=None, baseline=False):
-    """Ранжирует архив. baseline воспроизводит исходные правила Артёма."""
+    """Ранжирует архив. При baseline=True используются исходные правила поиска."""
     tokens = tokenize(query)
     if not baseline:
         tokens = list(dict.fromkeys(t for t in tokens if t not in STOP_WORDS))
