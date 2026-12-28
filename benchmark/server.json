@@ -1,0 +1,20 @@
+{
+  "model":"openai/gpt-oss-20b",
+  "configuration":"NVIDIA DGX Spark Founders Edition, GB10, 128 GB unified RAM, 4 TB NVMe, llama.cpp MXFP4",
+  "weights":"https://huggingface.co/openai/gpt-oss-20b",
+  "license":"https://huggingface.co/openai/gpt-oss-20b/blob/main/LICENSE",
+  "memory_source":"https://openai.com/index/introducing-gpt-oss/",
+  "price_usd":6950,
+  "price_source":"https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/",
+  "price_checked":"2026-12-26",
+  "benchmark_source":"https://developer.nvidia.com/blog/?p=107650",
+  "benchmark_conditions":"NVIDIA table 4, input 2048 output 128, batch 1, llama.cpp MXFP4; extrapolation, not our measured server",
+  "prefill_tps":3670.42,"decode_tps":82.74,
+  "throughput_derating":0.65,"call_overhead_seconds":1.0,
+  "months":36,"calendar_hours":720,"service_hours":176,"utilisation":0.60,
+  "idle_kw":0.04,"active_kw":0.16,"electricity_usd_kwh":0.15,
+  "placement_usd_month":10,"maintenance_usd_month":20,
+  "external_fixed_usd_month":0,"external_variable_usd_task":0,
+  "power_source":"https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+  "assumptions":"Energy price, idle/active measured watts, service hours, maintenance, placement, overhead and derating are modelling assumptions, not invoices or measurements. 240 W PSU is rated maximum, not observed consumption. No external paid tools in this pipeline."
+}

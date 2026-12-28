@@ -1,0 +1,22 @@
+{
+  "verified_spend_including_smoke_usd": 0.38154102,
+  "models": [
+    {
+      "model": "google/gemini-4-neon",
+      "calls": 24,
+      "cost": 0.376569
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "calls": 24,
+      "cost": 0.0035
+    },
+    {
+      "model": "amazon/nova-micro-v1",
+      "calls": 24,
+      "cost": 0.001473
+    }
+  ],
+  "smoke": {},
+  "unpriced": 0
+}

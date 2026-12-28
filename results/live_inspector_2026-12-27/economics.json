@@ -1,0 +1,96 @@
+{
+  "summary": {
+    "openai/gpt-oss-20b": {
+      "runs": 24,
+      "solved": 11,
+      "drafts": 7,
+      "clarifications": 3,
+      "withholds": 1,
+      "errors": 0,
+      "invalid": 13,
+      "calls": 24,
+      "attempt_errors": 0,
+      "missing_cost_calls": 0,
+      "known_cost_usd": 0.00349929,
+      "total_cost_usd": 0.00349929,
+      "cost_source": "trace_complete",
+      "cost_per_solved_usd": 0.0003181172727272727,
+      "monthly_usd": 0.004135524545454545,
+      "missing_runs_token": 0,
+      "providers": [
+        "Amazon Bedrock",
+        "CoreWeave",
+        "Groq"
+      ]
+    },
+    "amazon/nova-micro-v1": {
+      "runs": 24,
+      "solved": 23,
+      "drafts": 17,
+      "clarifications": 3,
+      "withholds": 3,
+      "errors": 0,
+      "invalid": 1,
+      "calls": 24,
+      "attempt_errors": 0,
+      "missing_cost_calls": 0,
+      "known_cost_usd": 0.00147273,
+      "total_cost_usd": 0.00147273,
+      "cost_source": "trace_complete",
+      "cost_per_solved_usd": 6.403173913043478e-05,
+      "monthly_usd": 0.0008324126086956521,
+      "missing_runs_token": 0,
+      "providers": [
+        "Amazon Bedrock"
+      ]
+    },
+    "google/gemini-4-neon": {
+      "runs": 24,
+      "solved": 6,
+      "drafts": 0,
+      "clarifications": 3,
+      "withholds": 3,
+      "errors": 0,
+      "invalid": 18,
+      "calls": 24,
+      "attempt_errors": 0,
+      "missing_cost_calls": 0,
+      "known_cost_usd": 0.376569,
+      "total_cost_usd": 0.376569,
+      "cost_source": "trace_complete",
+      "cost_per_solved_usd": 0.0627615,
+      "monthly_usd": 0.8158995,
+      "missing_runs_token": 0,
+      "providers": [
+        "Google"
+      ]
+    }
+  },
+  "server": {
+    "fixed_usd_month": 227.37555555555554,
+    "variable_usd_solved": 4.9005469171190263e-05,
+    "capacity_solved_month": 38787,
+    "seconds_per_solved": 9.801093834238053,
+    "input_tokens_including_imputation": 24243,
+    "output_tokens_including_imputation": 3961,
+    "n_calls": 24,
+    "peak_headroom": 0.6,
+    "pilot_cost_usd": 227.37619262665476,
+    "crossings": {
+      "openai/gpt-oss-20b": {
+        "theoretical": 844911.1207720431,
+        "within_capacity": false
+      },
+      "amazon/nova-micro-v1": {
+        "theoretical": 15131869.464096026,
+        "within_capacity": false
+      },
+      "google/gemini-4-neon": {
+        "theoretical": 3625.6818877421642,
+        "within_capacity": true
+      }
+    },
+    "cheapest_api": "amazon/nova-micro-v1"
+  },
+  "pilot_tasks": 13
+}
