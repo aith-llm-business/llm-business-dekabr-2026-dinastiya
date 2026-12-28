@@ -1,0 +1,4 @@
+model,runs,solved,drafts,clarifications,withholds,errors,invalid,calls,attempt_errors,missing_cost_calls,known_cost_usd,total_cost_usd,cost_source,cost_per_solved_usd,monthly_usd,missing_runs_token,providers
+openai/gpt-oss-20b,24,11,7,3,1,0,13,24,0,0,0.00349929,0.00349929,trace_complete,0.0003181172727272727,0.004135524545454545,0,"['Amazon Bedrock', 'CoreWeave', 'Groq']"
+amazon/nova-micro-v1,24,23,17,3,3,0,1,24,0,0,0.00147273,0.00147273,trace_complete,6.403173913043478e-05,0.0008324126086956521,0,['Amazon Bedrock']
+google/gemini-4-neon,24,6,0,3,3,0,18,24,0,0,0.376569,0.376569,trace_complete,0.0627615,0.8158995,0,['Google']

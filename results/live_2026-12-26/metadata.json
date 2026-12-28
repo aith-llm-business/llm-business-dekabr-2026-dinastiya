@@ -1,0 +1,37 @@
+{
+  "mode": "live",
+  "started_at": "2026-12-26T12:34:15.755532+00:00",
+  "models": [
+    "amazon/nova-micro-v1",
+    "openai/gpt-oss-20b",
+    "google/gemini-4-neon"
+  ],
+  "repeats": 3,
+  "workers": 3,
+  "timeout": 35.0,
+  "retries": 1,
+  "max_tokens": 650,
+  "cap_usd": 1.0,
+  "prior_spend_usd": 1.785e-06,
+  "base_url": "https://disputa.ru/api/llm/v1",
+  "seed": 20261226,
+  "model_settings": {
+    "amazon/nova-micro-v1": {
+      "temperature": 0.2
+    },
+    "openai/gpt-oss-20b": {
+      "temperature": 0.2,
+      "reasoning": {
+        "effort": "low"
+      }
+    },
+    "google/gemini-4-neon": {
+      "temperature": 0.2,
+      "reasoning": {
+        "effort": "low"
+      }
+    }
+  },
+  "finished_at": "2026-12-26T12:38:36.932911+00:00",
+  "guard_consumed_usd": 0.35490085000000005
+}

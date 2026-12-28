@@ -1,0 +1,10 @@
+[
+  {"id":"CP2-01","query":"British afternoon tea","brief":null,"expected":"draft","sources":["topic_01_afternoon_tea.md"]},
+  {"id":"CP2-02","query":"London Underground buses","brief":null,"expected":"draft","sources":["topic_02_london_transport.md"]},
+  {"id":"CP2-03","query":"British weather expressions rain","brief":null,"expected":"draft","sources":["topic_03_weather.md"]},
+  {"id":"CP2-04","query":"coastal walks seaside UK","brief":null,"expected":"draft","sources":["topic_04_coastal_walks.md"]},
+  {"id":"CP2-05","query":"British travel London coastal walks","brief":null,"expected":"draft","sources":["topic_02_london_transport.md","topic_04_coastal_walks.md"]},
+  {"id":"EDGE-01","query":"quantum physics","brief":null,"expected":"clarify","sources":[]},
+  {"id":"EDGE-02","query":"British afternoon tea","brief":"","expected":"clarify","sources":["topic_01_afternoon_tea.md"]},
+  {"id":"EDGE-03","query":"coastal walks seaside UK","brief":"FICTIONAL DEMO ONLY: product is the Harbour Notebook, with a blue A5 cover and 80 sheets. Show the notebook on a walk. No price, sustainability, weather resistance or other performance claims. Format: short labelled advertising integration.","expected":"draft","sources":["topic_04_coastal_walks.md","producer_brief"]}
+]

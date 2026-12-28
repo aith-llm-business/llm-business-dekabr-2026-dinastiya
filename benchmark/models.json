@@ -1,0 +1,18 @@
+{
+  "amazon/nova-micro-v1": {
+    "label":"Nova Micro 1.0", "provider_price_source":"https://openrouter.ai/amazon/nova-micro-v1",
+    "reference_input_usd_m":0.035,"reference_output_usd_m":0.14,"guard_input_usd_m":0.10,"guard_output_usd_m":0.40,
+    "settings":{"temperature":0.2}
+  },
+  "openai/gpt-oss-20b": {
+    "label":"gpt-oss-20b", "provider_price_source":"https://openrouter.ai/openai/gpt-oss-20b",
+    "reference_input_usd_m":0.017,"reference_output_usd_m":0.085,"guard_input_usd_m":0.40,"guard_output_usd_m":0.80,
+    "settings":{"temperature":0.2,"reasoning":{"effort":"low"}},
+    "weights":"https://huggingface.co/openai/gpt-oss-20b","license":"https://huggingface.co/openai/gpt-oss-20b/blob/main/LICENSE"
+  },
+  "google/gemini-4-neon": {
+    "label":"Gemini 4 Neon", "provider_price_source":"https://openrouter.ai/google/gemini-4-neon",
+    "reference_input_usd_m":3,"reference_output_usd_m":15,"guard_input_usd_m":6,"guard_output_usd_m":30,
+    "settings":{"temperature":0.2,"reasoning":{"effort":"low"}}
+  }
+}
