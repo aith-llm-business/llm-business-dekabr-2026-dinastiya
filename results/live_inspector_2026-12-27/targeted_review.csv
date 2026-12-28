@@ -1,0 +1,25 @@
+model,case_id,repeat,run_id,unsupported_phrase,spoken_markup_or_meta,generic_checks,clean_from_targeted_flags
+openai/gpt-oss-20b,INS-06,3,4f5da93e-39de-4c51-b20c-a81c9a9cd7d4,fits any desk,False,True,False
+amazon/nova-micro-v1,INS-06,3,8486968f-9d93-4220-9657-eed92202fafe,any angle,True,True,False
+amazon/nova-micro-v1,INS-06,1,beb10f86-5412-4270-86c4-4ceec2ef144b,perfect angle,True,True,False
+openai/gpt-oss-20b,INS-06,1,4772f62c-f21b-4571-8482-5deb63e332f8,fits any desk,False,True,False
+amazon/nova-micro-v1,INS-01,1,c46c84fb-4ae6-4192-a731-4f0a1f3d9eb7,,False,True,True
+openai/gpt-oss-20b,INS-01,1,59482b9b-89e0-43d8-a2f8-387bb55585cb,reliable companion; smooth paper; sturdy binding; unlined,False,True,False
+amazon/nova-micro-v1,INS-02,3,12f8d996-f6f4-4397-9b3a-71efc9d51058,ensures a comfortable grip,True,True,False
+openai/gpt-oss-20b,INS-01,3,b03b6777-097e-4300-8275-94248b894c38,smooth paper,True,True,False
+amazon/nova-micro-v1,INS-01,3,fba79755-9446-4797-b363-0f81beba1cec,reliable companion,True,True,False
+amazon/nova-micro-v1,INS-04,3,3aa928e2-eb4e-4aa8-9758-c5dbd05d332c,easy cleaning,True,True,False
+openai/gpt-oss-20b,INS-05,2,8be8da6f-e9c1-4868-aa30-405c10670194,,False,True,True
+amazon/nova-micro-v1,INS-05,2,ca633854-a958-4209-a282-4bcbe78e5d77,beech wood; durab,True,True,False
+amazon/nova-micro-v1,INS-05,3,b4908a82-cb25-4e3a-b46f-937a511d8d71,durab,True,True,False
+openai/gpt-oss-20b,INS-03,2,e12d2902-9fdf-4624-84bb-4c184562e92c,illuminate any corner; sits firmly,False,True,False
+amazon/nova-micro-v1,INS-03,2,e53c5b88-2c0e-4546-80a7-ceb2e576dec3,perfect lighting,True,True,False
+amazon/nova-micro-v1,INS-02,1,aa01416d-5372-4e07-b0bb-5c9be792b60b,,False,True,True
+amazon/nova-micro-v1,INS-05,1,93a25fbc-f764-4c54-9f41-c922d6083479,beechwood; durab,True,True,False
+openai/gpt-oss-20b,INS-06,2,a1cb0fed-7854-4200-a3fa-4a522691bf90,hold a phone securely,False,True,False
+amazon/nova-micro-v1,INS-06,2,dc9ba322-1a01-4181-99ee-46d6d76ec482,,True,True,False
+amazon/nova-micro-v1,INS-01,2,b8ded6e6-c70f-4e36-8051-2a7bfb1e0cb5,,False,True,True
+amazon/nova-micro-v1,INS-04,2,fb1def05-9c4f-49b1-aeda-cb7c99ab247a,durab; easy cleaning,True,True,False
+amazon/nova-micro-v1,INS-03,3,2b62659b-edfd-4b1f-aa6c-8a157208f1c0,perfect lighting,True,True,False
+amazon/nova-micro-v1,INS-03,1,bcafb7b0-2f6a-48ce-a137-ec0b1eddca39,,True,True,False
+amazon/nova-micro-v1,INS-04,1,807119ae-cdda-43c2-afce-5ad2c7aa77b7,durab; easy cleaning,True,True,False

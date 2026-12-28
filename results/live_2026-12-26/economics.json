@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "amazon/nova-micro-v1": {
+      "runs": 24,
+      "solved": 3,
+      "drafts": 0,
+      "clarifications": 3,
+      "errors": 0,
+      "invalid": 21,
+      "calls": 24,
+      "attempt_errors": 0,
+      "missing_cost_calls": 0,
+      "known_cost_usd": 0.001357615,
+      "total_cost_usd": 0.001357615,
+      "cost_source": "gateway_aggregate",
+      "cost_per_solved_usd": 0.0004525383333333333,
+      "monthly_usd": 0.0058829983333333336,
+      "missing_runs_token": 0,
+      "providers": [
+        "Amazon Bedrock"
+      ]
+    },
+    "openai/gpt-oss-20b": {
+      "runs": 24,
+      "solved": 14,
+      "drafts": 8,
+      "clarifications": 6,
+      "errors": 0,
+      "invalid": 10,
+      "calls": 25,
+      "attempt_errors": 1,
+      "missing_cost_calls": 1,
+      "known_cost_usd": 0.00463945,
+      "total_cost_usd": 0.00463945,
+      "cost_source": "gateway_aggregate",
+      "cost_per_solved_usd": 0.0003313892857142857,
+      "monthly_usd": 0.004308060714285714,
+      "missing_runs_token": 1,
+      "providers": [
+        "Groq"
+      ]
+    },
+    "google/gemini-4-neon": {
+      "runs": 24,
+      "solved": 3,
+      "drafts": 0,
+      "clarifications": 3,
+      "errors": 0,
+      "invalid": 21,
+      "calls": 25,
+      "attempt_errors": 1,
+      "missing_cost_calls": 1,
+      "known_cost_usd": 0.284709,
+      "total_cost_usd": 0.284709,
+      "cost_source": "gateway_aggregate",
+      "cost_per_solved_usd": 0.094903,
+      "monthly_usd": 1.233739,
+      "missing_runs_token": 1,
+      "providers": [
+        "Google"
+      ]
+    }
+  },
+  "server": {
+    "fixed_usd_month": 227.37555555555554,
+    "variable_usd_solved": 4.543369978429249e-05,
+    "capacity_solved_month": 41836,
+    "seconds_per_solved": 9.086739956858498,
+    "input_tokens_including_imputation": 21755,
+    "output_tokens_including_imputation": 4953,
+    "n_calls": 25,
+    "peak_headroom": 0.6,
+    "pilot_cost_usd": 227.37614619365274,
+    "crossings": {
+      "amazon/nova-micro-v1": {
+        "theoretical": 558518.7119423079,
+        "within_capacity": false
+      },
+      "openai/gpt-oss-20b": {
+        "theoretical": 795142.90590295,
+        "within_capacity": false
+      },
+      "google/gemini-4-neon": {
+        "theoretical": 2397.020758849455,
+        "within_capacity": true
+      }
+    },
+    "cheapest_api": "openai/gpt-oss-20b"
+  },
+  "pilot_tasks": 13
+}

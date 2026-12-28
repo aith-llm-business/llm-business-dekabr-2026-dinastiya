@@ -1,0 +1,43 @@
+{
+  "verified_at": "2026-12-26T12:38:48.714930+00:00",
+  "source": "https://disputa.ru/api/v1/runs/llm-business-dekabr-2026/me/models",
+  "total": 0.290707,
+  "unpriced": 0,
+  "models": [
+    {
+      "model": "google/gemini-4-neon",
+      "calls": 24,
+      "tokensIn": 20688,
+      "tokensOut": 14843,
+      "tokensCached": 0,
+      "tokensReasoning": 14599,
+      "cost": 0.284709
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "calls": 24,
+      "tokensIn": 20829,
+      "tokensOut": 4303,
+      "tokensCached": 5632,
+      "tokensReasoning": 741,
+      "cost": 0.004639
+    },
+    {
+      "model": "amazon/nova-micro-v1",
+      "calls": 25,
+      "tokensIn": 24884,
+      "tokensOut": 3489,
+      "tokensCached": 0,
+      "tokensReasoning": 0,
+      "cost": 0.001359
+    }
+  ],
+  "smoke": {
+    "amazon/nova-micro-v1": {
+      "calls": 1,
+      "cost": 1.785e-06
+    }
+  },
+  "note": "Prior personal spend was zero; smoke run outside experiment. No secrets included.",
+  "verified_spend_including_smoke_usd": 0.29070785
+}
